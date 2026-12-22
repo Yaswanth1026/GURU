@@ -1,0 +1,89 @@
+[build-system]
+requires = ["setuptools>=81"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "homecortex"
+version = "1.2.1"
+description = "Local-first voice AI backend for smart homes"
+requires-python = ">=3.14,<3.15"
+dependencies = [
+  "fastapi==0.135.2",
+  "uvicorn==0.42.0",
+  "python-dotenv==1.2.2",
+  "python-multipart==0.0.22",
+  "PyYAML==6.0.3",
+  "requests==2.33.0",
+  "httpx==0.28.1",
+  "ollama==0.6.1",
+  "numpy==2.4.3",
+  "librosa==0.11.0",
+  "soundfile==0.13.1",
+  "piper-tts==1.4.2",
+  "mlx-whisper==0.4.3; sys_platform == 'darwin' and platform_machine == 'arm64'",
+]
+
+[project.optional-dependencies]
+speaker = [
+  "pyannote-audio==4.0.4",
+  "torch==2.11.0",
+  "torchaudio==2.11.0",
+  "torchvision==0.26.0",
+]
+proactive = [
+  "APScheduler==3.11.2",
+  "pytz==2026.1.post1",
+]
+observability = [
+  "psutil==7.2.2",
+  "opentelemetry-api==1.41.1",
+  "opentelemetry-sdk==1.41.1",
+  "opentelemetry-exporter-otlp==1.41.1",
+]
+
+[tool.setuptools]
+py-modules = ["server"]
+
+[tool.ruff]
+required-version = "==0.17.3"
+target-version = "py314"
+
+[dependency-groups]
+voxtral = [
+  "mlx==0.33.0",
+  "mlx-audio==0.6.12",
+  "mistral-common[audio]==1.13.1",
+  "numpy==2.5.5",
+  "transformers==5.27.1",
+]
+quality = [
+  "coverage==7.13.0",
+  "mypy==2.4.1",
+  "ruff==0.17.3",
+  "types-PyYAML==6.0.12.20261206",
+  "types-requests==2.33.0.20261030",
+  "fastapi==0.135.2",
+  "httpx==0.28.1",
+  "python-dotenv==1.2.2",
+  "PyYAML==6.0.3",
+  "requests==2.33.0",
+  "uvicorn==0.42.0",
+  "ollama==0.6.1",
+  "numpy==2.4.3",
+]
+
+[tool.mypy]
+python_version = "3.14"
+explicit_package_bases = true
+check_untyped_defs = true
+warn_unused_ignores = true
+warn_redundant_casts = true
+show_error_codes = true
+
+[[tool.mypy.overrides]]
+module = ["mlx", "mlx.core", "mlx_audio.tts.utils"]
+ignore_missing_imports = true
+
+[[tool.mypy.overrides]]
+module = ["librosa", "librosa.*", "mlx_whisper", "mlx_whisper.*", "faster_whisper", "faster_whisper.*", "pywhispercpp", "pywhispercpp.*", "pyannote", "pyannote.*", "torchaudio", "torchaudio.*", "TTS", "TTS.*", "piper", "piper.*", "huggingface_hub", "huggingface_hub.*", "llama_cpp", "llama_cpp.*", "openai", "openai.*"]
+ignore_missing_imports = true
